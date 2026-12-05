@@ -90,6 +90,7 @@ section.dark .muted { color: var(--ink-body); }
   color: var(--muted);
   margin: 0;
 }
+section.dark .source { color: #94A3B8; }
 
 /* Layout */
 .cols { display: flex; gap: 64px; flex: 1; }
@@ -108,6 +109,7 @@ section.dark .muted { color: var(--ink-body); }
 }
 .card.hot { border-color: var(--ember); border-width: 3px; }
 section.dark .card { background: #1C2B4D; border-color: #2E4170; }
+section.dark .card.hot { border-color: var(--ember-light); border-width: 3px; }
 .card .cardtext { font-size: 30px; line-height: 1.4; margin: 0 0 12px 0; color: var(--body); }
 .card .cardsmall { font-size: 24px; line-height: 1.4; margin: 0 0 10px 0; color: var(--body); }
 section.dark .card .cardtext, section.dark .card .cardsmall { color: var(--ink-body); }

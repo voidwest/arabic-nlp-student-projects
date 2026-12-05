@@ -1,0 +1,28 @@
+<section id="p1-paper" class="dark has-source">
+<p class="eyebrow">Project 1 · Paper 1 revision plan</p>
+<h2>Turning the draft into a resubmission</h2>
+<div class="grid2">
+<div class="card hot rise">
+<p class="tag">1 · Missing figures &amp; tables (Free Colab)</p>
+<h3>Show what is already in the CSVs</h3>
+<p class="cardsmall">Plot <code>layer_curves.csv</code>, <code>class_pos_error_analysis.csv</code>, and <code>fragmentation.csv</code> (currently unused in Sec. 7). Add <b>absolute Random / Lemma / Root F1</b> next to Table 2 gaps and fix Fig. 2’s missing paired model.</p>
+</div>
+<div class="card rise d1">
+<p class="tag">2 · Related work &amp; Arabic depth</p>
+<h3>Broaden citations &amp; examples</h3>
+<p class="cardsmall">Draft 1 has only <b>11 references</b>. Expand to ~30 (Belinkov, Pimentel, Voita &amp; Titov, Habash, AraBERT / CAMeLBERT probing, plus the 11 evaluated LLM papers) and add concrete Arabic word error examples.</p>
+</div>
+<div class="card rise d2">
+<p class="tag">3 · Reviewer-proof controls (CPU)</p>
+<h3>Close Limitations #3, #5, #6</h3>
+<p class="cardsmall">Using the saved BF16 bundles (no GPU): add <b>Hewitt &amp; Liang selectivity</b>, MLP &amp; Logistic probes, <b>pattern- &amp; surface-held-out splits</b>, and 11-model grouped 95% bootstrap CIs.</p>
+</div>
+<div class="card rise d3">
+<p class="tag">4 · Conclusion &amp; framing (+ Level 3 GPU)</p>
+<h3>Make takeaways actionable</h3>
+<p class="cardsmall">Upgrade Sec. 11 from caveats to headline numbers, a <b>4-point practitioner checklist</b>, and trimmed boilerplate. If GPU time is confirmed: add full PADT sentences and scale past 45 duals.</p>
+</div>
+</div>
+<p class="source">Paper 1 is already a 24-page draft (desk-rejected at LRE). Owning any pillar above is a direct co-authorable contribution for ArabicNLP / LREC-COLING.</p>
+<aside>Be transparent about why the first draft is close but needs work: it already has all 11 decoder-only models (StandardScaler + RidgeClassifier), 4,701 PADT rows, and 132/132 positive gaps, but it currently reads like an internal audit with only 11 references, 2 figures (and Fig. 2 is missing its paired model), no absolute-F1 table next to the gaps, and a short disclaimer-heavy Conclusion. Students do not start from scratch: they pick one of these four pillars—figures/error analysis on free Colab, literature &amp; Arabic linguistic examples, CPU controls on saved BF16 bundles, or Conclusion + Level 3 GPU runs—and own that section of the resubmission.</aside>
+</section>

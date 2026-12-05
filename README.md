@@ -54,7 +54,7 @@ Run these directly in Google Colab (free **CPU** runtime — no GPU or local ins
 |---|---|---|
 | [`Student-research-projects-NLP-Arabic.pdf`](Student-research-projects-NLP-Arabic.pdf) | **Students** (public 6-project handout, Arabic/NLP first) | [`build_handout.py`](build_handout.py) |
 | [`Research-abstracts-NLP-Arabic.pdf`](Research-abstracts-NLP-Arabic.pdf) | **Professors / thesis supervisors** (LRE manuscript + 6 academic abstracts) | [`build_abstracts.py`](build_abstracts.py) |
-| [`deck/index.html`](deck/index.html) | **Student kickoff meeting** (19 interactive HTML slides + speaker notes) | [`deck/project/slides/`](deck/project/slides/) |
+| [`deck/index.html`](deck/index.html) | **Student kickoff meeting** (21 interactive HTML slides + speaker notes) | [`deck/project/slides/`](deck/project/slides/) |
 | [`docs/project2-engines-guide.md`](docs/project2-engines-guide.md) | **Project 2 students** (Ember vs. modified `llama.cpp` vs. PyTorch guide) | Markdown |
 
 ### Previewing the kickoff slide deck locally
