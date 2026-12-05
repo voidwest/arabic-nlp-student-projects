@@ -10,7 +10,7 @@ Onboarding hub, Google Colab notebooks, student handouts, professor-facing abstr
 
 1. **Pick a track** (read the [Student Handout PDF](Student-research-projects-NLP-Arabic.pdf) or preview the [kickoff slide deck](#3-documents--kickoff-slide-deck)):
    - **Project 1 (Best entry point · Arabic NLP):** *Lexical leakage in Arabic morphology probing*: join the live revision of an LRE submission (rejected on draft 1, actively strengthening for resubmission).
-   - **Project 2 (Mechanistic interpretability · Systems/Arabic):** *Does activation patching survive quantization?* Extend a deterministic 48-run GGUF patching study to Arabic multi-token prompts, scale/breaking-point sweeps, or cross-engine validation (`llama.cpp` / PyTorch).
+   - **Project 2 (Causal Arabic NLP & quantization):** *Do Arabic circuits survive quantization?* Extend a deterministic 48-run GGUF activation-patching pilot to causal Arabic agreement (gender/number), multi-token Arabic recall (`ALLaM-7B` vs. Llama/Qwen), or cross-engine validation (`llama.cpp` / PyTorch).
 2. **Open the Colab notebook** in the table below and run it top-to-bottom (~15–20 minutes on free Colab CPU).
 3. **Email the printed `Milestone Check` block** from the last cell to `mthobaiti@outlook.com` along with one starter question you want to explore.
 
@@ -43,7 +43,7 @@ Run these directly in Google Colab (free **CPU** runtime, no GPU or local instal
 
 ### Project 2: Quantization & Activation Patching (Ember, `llama.cpp`, or PyTorch)
 - **Repository:** [`github.com/voidwest/ember`](https://github.com/voidwest/ember) · [Study write-up](https://voidwest.dev/research-notes/patching-survives-quantization.html)
-- **Paper 2 roadmap & student tracks:** See [**`docs/project2-paper-sketch.md`**](docs/project2-paper-sketch.md) for the full plan turning the 48-run pilot into a publishable paper (Arabic & multi-task prompts, 3B to 8B scaling & `Q3_K_M`/`Q2_K` cliff, cross-engine validation, and Qwen-vs-Llama drift diagnosis).
+- **Paper 2 roadmap & student tracks:** See [**`docs/project2-paper-sketch.md`**](docs/project2-paper-sketch.md) for the full Arabic NLP paper plan (causal Arabic gender/number agreement linking Paper 1, multi-token Arabic recall, `ALLaM-7B` vs. Llama/Qwen scaling & `Q3_K_M`/`Q2_K` cliff, cross-engine validation, and drift diagnosis).
 - **Engine guide (Ember vs. modified `llama.cpp` vs. PyTorch):** See [**`docs/project2-engines-guide.md`**](docs/project2-engines-guide.md) for a full technical walkthrough, including how to hook `inp_embd` / `l_out-(L-1)`, `attn_out-L`, and `ffn_out-L` inside `llama.cpp` via `cb_eval` in C++, when to use Ember (`cargo build --release --no-default-features`) for exact GGUF baseline reproduction, and how PyTorch + `bitsandbytes` works as an extension beyond GGUF.
 - **Models:** Both pinned F16 GGUF sources in `models/v03-sources/sources.json` (`second-state/Llama-3.2-1B-Instruct-GGUF` and `Qwen/Qwen2.5-1.5B-Instruct-GGUF`) are public GGUF repos and SHA-256 verified by Notebook 02.
 

@@ -1,28 +1,28 @@
 <section id="p2-paper" class="dark has-source">
-<p class="eyebrow">Project 2 · Paper 2 sketch &amp; student tracks</p>
-<h2>Turning the pilot into a proper paper</h2>
+<p class="eyebrow">Project 2 · Arabic NLP Paper 2 sketch</p>
+<h2>Turning the pilot into an Arabic NLP paper</h2>
 <div class="grid2">
 <div class="card hot rise">
-<p class="tag">Student Track A · Arabic &amp; multi-task</p>
-<h3>1. Beyond 4 English prompts</h3>
-<p class="cardsmall">Expand to <b>20–30 English pairs</b> (capitals, currencies, IOI) plus <b>12–16 Arabic pairs</b> (clean-accuracy-gated capitals and Arabic gender/number agreement) with single- and multi-token patching.</p>
+<p class="tag">Student Track A · Causal Arabic grammar</p>
+<h3>1. Arabic agreement &amp; multi-token recall</h3>
+<p class="cardsmall">Build a clean-accuracy-gated <b>Arabic NLP patching suite</b>: gender/number agreement (sg/du/pl, linking Paper 1) plus equal-length &amp; multi-token Arabic facts, paired with 20+ English controls.</p>
 </div>
 <div class="card rise d1">
-<p class="tag">Student Track B · Scale &amp; failure cliff</p>
-<h3>2. 3B–8B models &amp; breaking point</h3>
-<p class="cardsmall">Move past 1B–1.5B to <b>4–6 models</b> (Llama-3.2 3B, Llama-3.1-8B, Qwen2.5 3B/7B, ALLaM-7B) and extend the GGUF ladder down to <b><code>Q3_K_M</code> / <code>Q2_K</code></b> to map where active circuits collapse.</p>
+<p class="tag">Student Track B · Arabic LLMs &amp; cliff</p>
+<h3>2. ALLaM vs. Llama/Qwen &amp; Q3/Q2 cliff</h3>
+<p class="cardsmall">Scale past 1B–1.5B to <b>3B–8B models</b> including <b>ALLaM-7B</b> (Arabic-aware tokenizer) and push GGUF down to <b><code>Q3_K_M</code> / <code>Q2_K</code></b> to see if better Arabic tokenization delays circuit collapse.</p>
 </div>
 <div class="card rise d2">
-<p class="tag">Student Track C · Systems &amp; PyTorch</p>
-<h3>3. Cross-engine &amp; NF4 validation</h3>
+<p class="tag">Student Track C · Engines &amp; quantizers</p>
+<h3>3. llama.cpp parity &amp; PyTorch NF4</h3>
 <p class="cardsmall">Verify Ember against <b>modified llama.cpp (<code>cb_eval</code>)</b> on identical GGUF weights, then run <b>PyTorch <code>bitsandbytes</code> (INT8 / NF4)</b> to separate GGUF drift from general 4-bit drift.</p>
 </div>
 <div class="card rise d3">
-<p class="tag">Student Track D · Diagnosis &amp; rule</p>
-<h3>4. Why Qwen drifts &amp; safe guide</h3>
-<p class="cardsmall">Test weight error, activation outliers, attention vs. MLP drift, and top-1 ties; report <b>Top-k Jaccard</b> across 2%–20% thresholds; publish a <b>safe bit-width guide</b> for quantized interpretability.</p>
+<p class="tag">Student Track D · Diagnosis &amp; guide</p>
+<h3>4. Why Qwen drifts &amp; safe Arabic rule</h3>
+<p class="cardsmall">Diagnose subword fragmentation, weight error, activation outliers, and attention vs. MLP drift; publish a <b>safe bit-width guide</b> for running Arabic interpretability on quantized models.</p>
 </div>
 </div>
-<p class="source">Today’s 48-run Ember study is a clean pilot (2 small models, 4 prompts, 1 quantizer). Full sketch in docs/project2-paper-sketch.md; each track maps to one student or pair.</p>
-<aside>Explain clearly why Project 2 is currently a pilot and how students turn it into a full conference paper (BlackboxNLP, ArabicNLP, or EMNLP Findings). Right now it covers 2 small models (1B and 1.5B), 4 English capital prompts, and 1 quantizer (llama.cpp GGUF via Ember). Reviewers will immediately ask four questions: does it hold across more tasks and Arabic (gated on clean accuracy first)? Where does it break at 3B to 8B scale and Q3/Q2 bit widths? Does Ember match native llama.cpp (cb_eval) and generalize to PyTorch bitsandbytes NF4/INT8? And WHY does Qwen drift more than Llama? Each student or pair owns one track for our mid-January 2027 milestone, and the full 8-page paper blueprint lives in docs/project2-paper-sketch.md.</aside>
+<p class="source">Paper 1 probes Arabic morphology correlationally; Paper 2 tests Arabic circuits causally under quantization. Target: ArabicNLP / BlackboxNLP / EMNLP Findings (details in docs/project2-paper-sketch.md).</p>
+<aside>Pitch the two-paper arc clearly: Paper 1 asks where Arabic morphology is linearly readable (correlational probing), and Paper 2 asks which layers causally compute Arabic agreement and recall, and whether 4-bit quantization silently breaks Arabic circuits faster than English because of subword fragmentation. Today’s 48-run Ember study is the calibrated English pilot (2 small models, 4 prompts, 1 quantizer). Completing these four Arabic-NLP-centered student tracks turns it into a strong paper for ArabicNLP, BlackboxNLP, or EMNLP Findings by mid-January 2027.</aside>
 </section>
