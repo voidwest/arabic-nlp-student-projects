@@ -9,10 +9,10 @@
 <p class="code" style="font-size:21px">python3 research/quant-attribution/run_study.py analyze --out runs/quant-attribution --results my-results --figures</p>
 </div>
 <div class="flow" style="margin-top:28px">
-<div class="step rise d1"><p class="steptitle">Week 1 · Verify</p><p class="steptext">Run Colab Parts 1–2: audit summary.json &amp; explore the 9 Arabic pairs (0 GB download).</p></div>
-<div class="step rise d2"><p class="steptitle">Week 2 · Reproduce</p><p class="steptext">Reproduce one pair live in Ember (default). Other tools: experienced students only.</p></div>
-<div class="step rise d3"><p class="steptitle">Week 3 · Plan</p><p class="steptext">Pick one open question and freeze a 1-page preregistration plan.</p></div>
-<div class="step rise d4"><p class="steptitle">Then · Run it</p><p class="steptext">Run your extension cleanly and report every result, including nulls.</p></div>
+<div class="step rise d1"><p class="steptitle">Week 1 · Verify</p><p class="steptext">Run Colab Parts 1–2 (audit summary.json, 9 Arabic pairs) &amp; build Ember.</p></div>
+<div class="step rise d2"><p class="steptitle">Week 2 · Plan</p><p class="steptext">Match one live pair, pick a question, and freeze a 1-page plan.</p></div>
+<div class="step rise d3"><p class="steptitle">Weeks 3–4 · Run</p><p class="steptext">Run your Arabic/cross-engine sweep and verify every bundle.</p></div>
+<div class="step rise d4"><p class="steptitle">Mid-Jan · Deliver</p><p class="steptext">Deliver verified tables, plots, and reproducible code (nulls included).</p></div>
 </div>
 <p class="source">Default tool: Ember (build with --no-default-features). PyTorch or modified llama.cpp is an option for experienced students. Week 2 needs about 15 GB of disk.</p>
 <aside>Week 1 takes a few minutes in Google Colab with no model download: audit the published 48-run summary.json and run the Arabic tokenizer sandbox. In Week 2, the default is Ember, because it reproduces the exact GGUF baseline. Build it with --no-default-features so Cargo skips the GUI parts. Students with more experience can use PyTorch hooks with bitsandbytes or a modified llama.cpp (cb_eval). Tell them that bitsandbytes is a different quantization method, so those numbers are an extension, not a replication. Week 3 is the same as Project 1: one page, frozen before you run.</aside>

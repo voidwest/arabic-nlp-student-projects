@@ -1,8 +1,5 @@
-# Local tools
-.pdfvenv/
+# Local environments & OS metadata
+.venv/
+__pycache__/
 .DS_Store
 .ipynb_checkpoints/
-
-# Internal planning copy: private, do not publish
-Student-research-projects.pdf
-build_pdf.py
