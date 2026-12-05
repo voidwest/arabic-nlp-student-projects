@@ -2,7 +2,7 @@
 
 > **Status:** Student research paper blueprint (supervised by **Prof. Mourad Mars**, led by **Mohammed Al-Thobaiti**).
 > **Two-paper bridge:** Paper 1 probes Arabic morphology **correlationally** (linear recoverability & lexical leakage). Paper 2 tests Arabic grammar and factual recall **causally** (activation patching) under weight quantization.
-> **Completed pilot baseline:** 48 deterministic Ember runs (`2` small models × `4` English capital prompts × `6` GGUF rungs `F16 -> Q4_K_M`, pinned `llama.cpp` commit `47c78692`).
+> **Completed pilot baseline:** 48 deterministic Ember runs (`2` small models × `6` English capital prompt pairs × `4` GGUF rungs: `F16`, `Q8_0`, `Q6_K`, `Q4_K_M`; pinned `llama.cpp` commit `47c78692`).
 > **Target venues:** ArabicNLP, BlackboxNLP, or EMNLP / ACL Findings (~8 pages main text + appendix), with first deliverables targeted for **mid-January 2027**.
 
 ---
@@ -35,7 +35,7 @@
 | RQ | Question | Primary Evidence |
 |---|---|---|
 | **RQ1 (Causal Arabic Grammar & Recall)** | Does quantization break **Arabic morphosyntactic agreement** (gender, singular/dual/plural) and **multi-token Arabic factual recall** faster than 1-token English controls? | Clean-accuracy-gated Arabic agreement + capital suites vs. English controls (capitals, currencies, IOI) |
-| **RQ2 (Arabic Tokenizers, Scale & Failure Cliff)** | Do Arabic-specialist models (`ALLaM-7B`) and larger scales (3B to 8B) preserve quantized circuits better than 1B to 1.5B general LLMs, and where (`Q4_K_M`, `Q3_K_M`, `Q2_K`) do active circuits collapse? | 8-rung GGUF ladder across `Llama`, `Qwen`, and `ALLaM-7B` |
+| **RQ2 (Arabic Tokenizers, Scale & Failure Cliff)** | Do Arabic-specialist models (`ALLaM-7B`) and larger scales (3B to 8B) preserve quantized circuits better than 1B to 1.5B general LLMs, and where (`Q4_K_M`, `Q3_K_M`, `Q2_K`) do active circuits collapse? | 6-rung GGUF ladder across `Llama`, `Qwen`, and `ALLaM-7B` |
 | **RQ3 (Engine & Quantizer Validity)** | Are our results invariant across inference engines (**Ember vs. modified `llama.cpp` `cb_eval`**) and quantization methods (**GGUF K-quants vs. PyTorch `bitsandbytes` INT8/NF4**)? | Exact GGUF parity audit + PyTorch NF4/INT8 comparison |
 | **RQ4 (Mechanism of Drift)** | Why do Qwen and fragmented Arabic prompts drift more (subword token count, layer weight rounding error, activation outliers, attention vs. MLP concentration, or near-tie density)? | Layer-wise weight error, outlier ratios, fragmentation bins, and component breakdown |
 
@@ -43,17 +43,17 @@
 
 ## 4. Experimental Matrix (Pilot vs. Full Arabic NLP Paper)
 
-| Axis | Completed Pilot (48 runs) | Paper 2 MVP (Mid-Jan 2027) | Paper 2 Stretch (Full Conference) |
+| Axis | Completed Pilot (48 runs) | Paper 2 core study (first results mid-Jan 2027) | Paper 2 Stretch (Full Conference) |
 |---|---|---|---|
 | **Arabic Prompts** | 0 (9 pairs tokenized only) | **Arabic Gender/Number Agreement** (12 to 16 minimal pairs: e.g., `الطالب كتب / الطالبة كتبت`, sg/du/pl) + **Arabic Capitals** (equal-length 1-token controls `مصر`/`المغرب` + multi-token pairs, clean-accuracy gated) | + Diacritized vs. undiacritized MSA and Dialectal Arabic (Gulf / Egyptian / Levantine) |
-| **English Controls** | 4 country-capital pairs | **20+ English pairs** across 3 tasks: Capitals (8), Currencies (6), IOI / Agreement (8) | 40+ pairs across 4 tasks |
+| **English Controls** | 6 country-capital pairs | **20+ English pairs** across 3 tasks: Capitals (8), Currencies (6), IOI / Agreement (8) | 40+ pairs across 4 tasks |
 | **Models** | `Llama-3.2-1B`, `Qwen2.5-1.5B` | + `Llama-3.2-3B`, `Qwen2.5-3B` (4 models) | + `ALLaM-7B` (Arabic specialist), `Llama-3.1-8B`, `Qwen2.5-7B` |
-| **Quantization Ladder (GGUF)** | `F16`, `Q8_0`, `Q6_K`, `Q5_K_M`, `Q4_K_M` (+ `Q4_0`) | + **`Q3_K_M`**, **`Q2_K`** (maps the actual failure cliff) | Same + `IQ4_XS` importance-matrix quant |
+| **Quantization Ladder (GGUF)** | `F16`, `Q8_0`, `Q6_K`, `Q4_K_M` | + **`Q3_K_M`**, **`Q2_K`** (maps the actual failure cliff) | Same + `IQ4_XS` importance-matrix quant |
 | **Second Quantizer** | None | **PyTorch `bitsandbytes`** (`BF16` vs. `INT8`, `NF4`) | + AWQ or GPTQ |
 | **Cross-Engine Parity** | Ember only | **Modified `llama.cpp` (`cb_eval`)** on 2 to 4 pairs (`F16`, `Q4_K_M`) | Full 6-rung parity check on 2 families |
 | **Patch Sites** | `resid_pre`, `attn_out`, `ffn_out` | Same 3 sites across all layers × token positions | + Head-level patching on top divergent layers |
 
-> **Arabic Clean-Accuracy Gate:** Never patch a prompt where `clean_logit_diff <= 0` in `F16`. Every Arabic prompt must pass a pre-registered clean-accuracy check first (`clean_logit_diff >= 1.0` and top-1 token matches target). Arabic gender and number agreement pairs are especially valuable because even 1B to 3B models maintain strong clean logit margins on basic Arabic subject-verb and noun-adjective agreement, whereas factual recall may require 3B to 8B models or `ALLaM-7B`.
+> **Arabic Clean-Accuracy Gate:** Never patch a prompt where `clean_logit_diff <= 0` in `F16`. Every Arabic prompt must pass a pre-registered clean-accuracy check first (`clean_logit_diff >= 1.0` and top-1 token matches target). We expect Arabic gender and number agreement to pass this gate more often than factual recall in 1B to 3B models, but this is a hypothesis to test, not a known result. Factual recall may need 3B to 8B models or `ALLaM-7B`. Two tokenization checks come first: (1) clean and corrupted prompts must have the same token length in every tokenizer (in Qwen2.5, `الطالب` is 2 tokens and `الطالبة` is 3), and (2) targets that share a first subword need a full-word log-probability metric (in Llama-3.2, ` كتب` and ` كتبت` start with the same token).
 
 ---
 
@@ -112,8 +112,8 @@ Every student (or pair) finishes **Week 1** (`Notebook 02` Parts 1 and 2 + build
 
 ## 9. Anticipated Reviewer Objections (Neutralized Upfront)
 
-1. **"Only 4 English capital prompts is too narrow."** Neutralized by centering **Arabic morphosyntactic agreement** + **multi-token Arabic capitals** alongside 20+ English controls across 3 tasks.
+1. **"Only 6 English capital prompt pairs is too narrow."** Neutralized by centering **Arabic morphosyntactic agreement** + **multi-token Arabic capitals** alongside 20+ English controls across 3 tasks.
 2. **"Why does Arabic matter here beyond translating English prompts?"** Neutralized by testing two genuinely Arabic phenomena: **morphosyntactic agreement** (gender, singular/dual/plural) and **subword fragmentation** (comparing `ALLaM-7B` against general tokenizers).
 3. **"Maybe this is a quirk of Ember or GGUF only."** Neutralized by the **modified `llama.cpp` `cb_eval` parity check** (Table 2) and **PyTorch `bitsandbytes` INT8/NF4** extension (Table 3).
 4. **"You only tested tiny 1B models, and nothing broke."** Neutralized by adding **3B to 8B models** (`ALLaM-7B`, `Llama`, `Qwen`) and extending the ladder down to **`Q3_K_M` / `Q2_K`** to map the actual failure cliff.
-5. **"Small models do not know Arabic facts."** Neutralized by the pre-registered **clean-accuracy gate** (`clean_logit_diff >= 1.0` in `F16`) and pairing factual recall with Arabic agreement pairs where small models succeed cleanly.
+5. **"Small models do not know Arabic facts."** Neutralized by the pre-registered **clean-accuracy gate** (`clean_logit_diff >= 1.0` in `F16`) and pairing factual recall with Arabic agreement pairs, which we expect small models to pass more often (to be tested).

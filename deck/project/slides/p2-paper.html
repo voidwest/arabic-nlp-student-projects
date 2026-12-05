@@ -4,25 +4,25 @@
 <div class="grid2">
 <div class="card hot rise">
 <p class="tag">Student Track A · Causal Arabic grammar</p>
-<h3>1. Arabic agreement &amp; multi-token recall</h3>
-<p class="cardsmall">Build a clean-accuracy-gated <b>Arabic NLP patching suite</b>: gender/number agreement (sg/du/pl, linking Paper 1) plus equal-length &amp; multi-token Arabic facts, paired with 20+ English controls.</p>
+<h3>1. Arabic agreement &amp; recall</h3>
+<p class="cardsmall">A clean-accuracy-gated <b>Arabic patching suite</b>: gender and number agreement (sg/du/pl, links Paper 1) and multi-token Arabic facts, with English controls.</p>
 </div>
 <div class="card rise d1">
 <p class="tag">Student Track B · Arabic LLMs &amp; cliff</p>
 <h3>2. ALLaM vs. Llama/Qwen &amp; Q3/Q2 cliff</h3>
-<p class="cardsmall">Scale past 1B–1.5B to <b>3B–8B models</b> including <b>ALLaM-7B</b> (Arabic-aware tokenizer) and push GGUF down to <b><code>Q3_K_M</code> / <code>Q2_K</code></b> to see if better Arabic tokenization delays circuit collapse.</p>
+<p class="cardsmall">Add <b>3B–8B models</b>, including <b>ALLaM-7B</b> (Arabic-aware tokenizer), and <b><code>Q3_K_M</code> / <code>Q2_K</code></b>. Does better Arabic tokenization delay collapse?</p>
 </div>
 <div class="card rise d2">
 <p class="tag">Student Track C · Engines &amp; quantizers</p>
 <h3>3. llama.cpp parity &amp; PyTorch NF4</h3>
-<p class="cardsmall">Verify Ember against <b>modified llama.cpp (<code>cb_eval</code>)</b> on identical GGUF weights, then run <b>PyTorch <code>bitsandbytes</code> (INT8 / NF4)</b> to separate GGUF drift from general 4-bit drift.</p>
+<p class="cardsmall">Check Ember against <b>modified llama.cpp (<code>cb_eval</code>)</b> on the same GGUF files. Then run <b>PyTorch <code>bitsandbytes</code></b> (INT8 / NF4).</p>
 </div>
 <div class="card rise d3">
 <p class="tag">Student Track D · Diagnosis &amp; guide</p>
 <h3>4. Why Qwen drifts &amp; safe Arabic rule</h3>
-<p class="cardsmall">Diagnose subword fragmentation, weight error, activation outliers, and attention vs. MLP drift; publish a <b>safe bit-width guide</b> for running Arabic interpretability on quantized models.</p>
+<p class="cardsmall">Test fragmentation, weight error, activation outliers, and attention vs. MLP drift. Write a <b>safe bit-width guide</b> for Arabic.</p>
 </div>
 </div>
-<p class="source">Paper 1 probes Arabic morphology correlationally; Paper 2 tests Arabic circuits causally under quantization. Target: ArabicNLP / BlackboxNLP / EMNLP Findings (details in docs/project2-paper-sketch.md).</p>
-<aside>Pitch the two-paper arc clearly: Paper 1 asks where Arabic morphology is linearly readable (correlational probing), and Paper 2 asks which layers causally compute Arabic agreement and recall, and whether 4-bit quantization silently breaks Arabic circuits faster than English because of subword fragmentation. Today’s 48-run Ember study is the calibrated English pilot (2 small models, 4 prompts, 1 quantizer). Completing these four Arabic-NLP-centered student tracks turns it into a strong paper for ArabicNLP, BlackboxNLP, or EMNLP Findings by mid-January 2027.</aside>
+<p class="source">Paper 1 is correlational. Paper 2 is causal, under quantization. Details: docs/project2-paper-sketch.md</p>
+<aside>Pitch the two-paper arc clearly: Paper 1 asks where Arabic morphology is linearly readable (correlational probing), and Paper 2 asks which layers causally compute Arabic agreement and recall, and whether 4-bit quantization silently breaks Arabic circuits faster than English because of subword fragmentation. Today’s 48-run Ember study is the calibrated English pilot (2 small models, 6 prompt pairs, 4 GGUF rungs, 1 quantizer). The four student tracks turn it into an Arabic NLP paper for ArabicNLP, BlackboxNLP, or EMNLP Findings. Mid-January 2027 is the date for the first results, not for the finished paper.</aside>
 </section>
