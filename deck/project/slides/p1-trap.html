@@ -1,0 +1,20 @@
+<section id="p1-trap">
+<p class="eyebrow">Project 1 · The problem</p>
+<h2>The random-split trap</h2>
+<div class="cards rise">
+<div class="card">
+<h3>Random split</h3>
+<p class="tag">Train</p><p class="ar-mid">كِتَاب</p><p class="gloss" style="text-align:right;margin-bottom:12px">book</p>
+<p class="tag">Test</p><p class="ar-mid">كِتَابَان</p><p class="gloss" style="text-align:right">two books</p>
+<p class="cardtext" style="margin-top:16px">The probe already saw forms of this same word. It can <b>remember</b> the word instead of reading the grammar.</p>
+</div>
+<div class="card hot">
+<h3>Lemma-held-out split</h3>
+<p class="tag">Train</p><p class="ar-mid">قَلَم · أَقْلَام</p><p class="gloss" style="text-align:right;margin-bottom:12px">pen, pens</p>
+<p class="tag">Test</p><p class="ar-mid">كِتَاب · كِتَابَان · كُتُب</p><p class="gloss" style="text-align:right">book, two books, books</p>
+<p class="cardtext" style="margin-top:16px">Every form of “book” is in the test set only. The probe must <b>generalize</b>.</p>
+</div>
+</div>
+<p class="lead rise d1" style="margin-top:36px">Same model, same probe: the held-out score is lower. That gap is the leak.</p>
+<aside>This is the core idea of Project 1. With a random split, inflected forms of the same lemma (like book and two books) can land in both the training set and the test set. Then the probe can pass by remembering the word, not by reading the grammar. A lemma-held-out split puts all forms of one lemma on one side only; a root-held-out split goes even further and keeps the entire derivational family (like kataba, kitab, maktab) on one side. The score drops, and the size of the drop tells us how much of the old score was memory.</aside>
+</section>

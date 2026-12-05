@@ -1,0 +1,11 @@
+<section id="p2-open" class="alt">
+<p class="eyebrow">Project 2 · Open questions</p>
+<h2>Where you come in</h2>
+<div class="grid2">
+<div class="card hot rise"><p class="tag">Main project · Arabic</p><h3>Does it hold for Arabic?</h3><p class="cardsmall">First check: does the model name the Arabic capital correctly? The Colab sandbox found 9 equal-length pairs (<bdi>مصر</bdi> / <bdi>المغرب</bdi> are 1 token each). Then design and test multi-token patching.</p></div>
+<div class="card rise d1"><p class="tag">Quick win · CSV and metrics</p><h3>Which threshold is safe?</h3><p class="cardsmall">Measure stability across thresholds (2%, 5%, 10%, 20%) and more templates (currency, language, author). Find a reliable report rule.</p></div>
+<div class="card rise d2"><p class="tag">Experienced students · Other tools</p><h3>Beyond Ember and GGUF</h3><p class="cardsmall">Test in <b>PyTorch</b> (<code>register_forward_hook</code> + <code>bitsandbytes</code>) or <b>modified llama.cpp</b> (<code>cb_eval</code>). bitsandbytes uses a different quantization method, so this is an extension, not a replication.</p></div>
+<div class="card rise d3"><p class="tag">Why</p><h3>Why does Qwen move more?</h3><p class="cardsmall">Qwen shifts more than Llama at every bit width. Pin down which layers, attention heads, or MLP blocks cause the gap.</p></div>
+</div>
+<aside>Give students concrete entry points. The default tool is Ember, because it reproduces the published GGUF results exactly. Card 1 is the main Arabic project. Its first task is a simple check: the small models can be weak in Arabic, and patching works only if the clean prompt gives the correct capital. The Colab sandbox already found 9 equal-length country pairs, and Egypt and Morocco are single-token controls. Card 2 is a fast Week 1 task with the public CSV and new prompt templates. Card 3 is for experienced students only: PyTorch with bitsandbytes or a modified llama.cpp gives a cross-engine test, but bitsandbytes is a different quantization method, so the numbers do not compare directly with the GGUF baseline. Card 4 is a focused study of why Qwen changes more than Llama.</aside>
+</section>

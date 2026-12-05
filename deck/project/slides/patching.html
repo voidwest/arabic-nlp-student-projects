@@ -1,0 +1,15 @@
+<section id="patching">
+<p class="eyebrow">Project 2 · Background</p>
+<h2>Activation patching in one picture</h2>
+<div class="cards rise">
+<div class="card"><p class="tag">1 · Clean run</p><p class="cardtext">The capital of <b>France</b> is the city of</p><h3 class="hl" style="margin:0">→ Paris</h3></div>
+<div class="card"><p class="tag">2 · Corrupted run</p><p class="cardtext">The capital of <b>Italy</b> is the city of</p><h3 style="margin:0">→ Rome</h3></div>
+</div>
+<div class="card hot rise d1" style="margin-top:32px;flex:none">
+<p class="tag">3 · Patched run</p>
+<p class="cardtext">Run the corrupted prompt again, but copy in <b>one</b> hidden state from the clean run: one layer, one position, one part of the model.</p>
+<p class="cardtext">Does “Paris” come back? <b>Recovered fraction:</b> 0 = nothing comes back, 1 = all of it.</p>
+</div>
+<p class="body rise d2" style="margin-top:32px">The study tries <b>every</b> spot: 3 parts × every layer × every position = 240 spots in Llama-3.2-1B and 420 in Qwen2.5-1.5B.</p>
+<aside>Activation patching is a cause-and-effect test. We run the model twice: once with France, once with Italy. Then we run the Italy prompt again, but we paste in one hidden state from the France run. If the answer moves back toward Paris, that spot carries the fact. The recovered fraction measures how far it moves back, from 0 to 1. The study does this for every spot, which gives a map of where the model keeps the fact.</aside>
+</section>

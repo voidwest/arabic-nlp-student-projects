@@ -1,0 +1,17 @@
+<section id="probe">
+<p class="eyebrow">Background 2 of 3</p>
+<h2>A probe asks: is the information there?</h2>
+<div class="cards rise" style="align-items:center">
+<div class="card"><p class="tag">Input</p><p class="cardtext">One hidden state</p><p class="vec" style="text-align:left">[−1.2, 0.4, …]</p></div>
+<x-shape kind="arrow-right" style="background:#C2410C;width:96px;height:48px"></x-shape>
+<div class="card hot"><p class="tag">Probe</p><p class="cardtext">A small, simple classifier (here: Ridge)</p></div>
+<x-shape kind="arrow-right" style="background:#C2410C;width:96px;height:48px"></x-shape>
+<div class="card"><p class="tag">Output</p><p class="cardtext">A label, e.g. <b>NOUN</b></p></div>
+</div>
+<div class="cards rise d1" style="margin-top:40px">
+<div class="card"><h3>A high score means</h3><p class="cardtext">The label can be read out of the numbers with a simple rule.</p></div>
+<div class="card"><h3>It does not mean</h3><p class="cardtext">The model uses that information, or “understands” grammar.</p></div>
+<div class="card"><h3>Always compare with</h3><p class="cardsmall">• the majority-class baseline</p><p class="cardsmall">• a probe trained on shuffled labels</p></div>
+</div>
+<aside>A probe is a small classifier that we train on saved hidden states. If it predicts the label well, the information is there in a form that is easy to read. Be careful with the claim: a probe shows that information is readable, not that the model uses it. That is why we always compare with two controls. The majority baseline always guesses the most common label. The shuffled-label probe shows the score you get from pure memory of noise.</aside>
+</section>

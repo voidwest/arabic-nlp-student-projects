@@ -1,0 +1,38 @@
+<section id="p1-open" class="alt">
+<p class="eyebrow">Project 1 · What is still open</p>
+<h2>Questions you can answer</h2>
+<div class="cards">
+<div class="card hot rise">
+<h3>Level 1 · Quick wins</h3>
+<p class="tag">Public CSVs · free Colab · Week 1</p>
+<ul class="list tight">
+<li>In which layers does the leak start? (<code>layer_curves.csv</code>)</li>
+<li>Why do <b>ADJ</b>, <b>dual</b>, and <b>fem</b> leak most?</li>
+<li>Why do 1-token words leak more than 3+-token words? (2 models)</li>
+<li>Llama scaling vs. Qwen2.5-1.5B &amp; Qwen3</li>
+</ul>
+</div>
+<div class="card rise d1">
+<h3>Level 2 · Controls</h3>
+<p class="tag">Saved hidden states · CPU only</p>
+<ul class="list tight">
+<li>Nonlinear (MLP) probes vs. linear Ridge</li>
+<li>True Hewitt &amp; Liang selectivity control tasks</li>
+<li>Grouped (lemma/root) bootstrap 95% CIs</li>
+<li>Pattern-held-out &amp; surface-held-out splits</li>
+</ul>
+</div>
+<div class="card rise d2">
+<h3>Level 3 · Resubmission</h3>
+<p class="tag">New model runs · GPU funding to confirm</p>
+<ul class="list tight">
+<li><b>Full PADT sentences</b> (in-context vs. isolated word)</li>
+<li><b>Scale past 330 sentences</b> (fix 45-dual scarcity)</li>
+<li>Dialectal or Classical Arabic data</li>
+<li>More features: person, aspect, case</li>
+</ul>
+</div>
+</div>
+<p class="lead rise d3" style="margin-top:36px">The first draft was desk-rejected at LRE. Each card makes the paper stronger for a new submission or a follow-up paper.</p>
+<aside>Be open with the students: LRE desk-rejected the first draft with no reviewer comments. That is normal in research, and a desk rejection often means that the topic did not fit the journal. So we do not know the exact gaps, but each card makes the paper stronger. The next venue is still to be decided with the supervisor (for example ArabicNLP or LREC-COLING). Level 1 turns the saved CSVs (layer curves, fragmentation, class errors) into new results on free Colab. The fragmentation data covers 2 models only (Llama-3.2-1B and Qwen3-0.6B). Level 2 uses the saved hidden states on CPU: MLP probes, true Hewitt and Liang control tasks (draft 1 used shuffled labels only), and grouped bootstrap confidence intervals. Level 3 needs new model runs on a GPU: full PADT sentences instead of isolated words, and more than the first 330 sentences (which have only 45 dual items). The 7B and 13B models need about 14 to 26 GB of GPU memory, so do not promise Level 3 until GPU time is confirmed.</aside>
+</section>

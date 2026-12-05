@@ -1,0 +1,22 @@
+<section id="hidden">
+<p class="eyebrow">Background 1 of 3</p>
+<h2>Inside a language model: hidden states</h2>
+<div class="cols">
+<div class="col-narrow">
+<p class="body">A model reads text as <b>tokens</b>: small pieces of words.</p>
+<p class="body">At every <b>layer</b>, each token gets a <b>hidden state</b>: a list of numbers (2,048 of them in Llama-3.2-1B).</p>
+<p class="body">These numbers hold what the model has worked out so far.</p>
+<p class="body hl">Both projects study these numbers.</p>
+</div>
+<div class="col">
+<div class="grid-cells rise d1">
+<div class="cellrow"><p class="rowlabel">Layer 16</p><div class="cell"><p class="vec">[0.7, −2.1, …]</p></div><div class="cell"><p class="vec">[1.3, 0.2, …]</p></div><div class="cell"><p class="vec">[−0.4, 0.9, …]</p></div></div>
+<div class="cellrow"><p class="rowlabel">Layer 8</p><div class="cell"><p class="vec">[0.1, 1.8, …]</p></div><div class="cell hot"><p class="vec">[−1.2, 0.4, …]</p></div><div class="cell"><p class="vec">[2.0, −0.3, …]</p></div></div>
+<div class="cellrow"><p class="rowlabel">Layer 1</p><div class="cell"><p class="vec">[0.5, 0.0, …]</p></div><div class="cell"><p class="vec">[−0.8, 1.1, …]</p></div><div class="cell"><p class="vec">[0.3, −1.5, …]</p></div></div>
+<div class="cellrow"><p class="rowlabel">Tokens</p><p class="tok">The</p><p class="tok">cat</p><p class="tok">sat</p></div>
+</div>
+<p class="small muted" style="margin-top:32px">The orange box is one hidden state: the token “cat” at layer 8.</p>
+</div>
+</div>
+<aside>Keep this simple. A language model turns each token into a list of numbers, and it changes those numbers layer by layer. The values on the slide are only examples. The orange box is one hidden state: we can save it and study it. Project 1 reads these numbers with a small classifier. Project 2 copies these numbers between two runs of the model.</aside>
+</section>
