@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arabic NLP Research Projects — Student Meeting Deck</title>
+<title>Arabic NLP Research Projects: Student Meeting Deck</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -255,7 +255,7 @@
 
 <div id="overview">
   <div id="overview-head">
-    <h2 id="overview-title">All Slides — Click any slide to jump</h2>
+    <h2 id="overview-title">All Slides (Click any slide to jump)</h2>
     <span style="color:#94a3b8;font-size:13px">Press G or Esc to close</span>
   </div>
   <div id="overview-grid"></div>
@@ -286,7 +286,7 @@
   document.title = deck.title || document.title;
 
   const order = deck.order;
-  document.getElementById("overview-title").textContent = `All ${order.length} Slides — Click any slide to jump`;
+  document.getElementById("overview-title").textContent = `All ${order.length} Slides (Click any slide to jump)`;
   const htmlList = await Promise.all(
     order.map((id) => fetch(`project/slides/${id}.html`, { cache: "no-store" }).then((r) => r.text()))
   );

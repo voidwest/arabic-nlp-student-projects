@@ -1,6 +1,6 @@
 # Project 2 Engine Guide: Ember vs. Modified `llama.cpp` vs. PyTorch
 
-Project 2 asks a scientific question about **quantized weights vs. full-precision weights** — *not* about any single inference engine. You are **not** required to use Ember. This guide explains the three ways to run activation patching across a quantization ladder, what each path tests scientifically, and exact setup instructions for getting started with **`llama.cpp`** as an alternative to Ember.
+Project 2 asks a scientific question about **quantized weights vs. full-precision weights**, *not* about any single inference engine. You are **not** required to use Ember. This guide explains the three ways to run activation patching across a quantization ladder, what each path tests scientifically, and exact setup instructions for getting started with **`llama.cpp`** as an alternative to Ember.
 
 ---
 
@@ -8,18 +8,18 @@ Project 2 asks a scientific question about **quantized weights vs. full-precisio
 
 | Engine | Best for | Setup effort | Direct GGUF baseline replication? | Extra scientific value |
 |---|---|---|---|---|
-| **Ember** (default) | Fastest exact baseline match & Arabic multi-token patching | Low (1 Cargo command, no C++ or hook plumbing) | **Yes** — reproduces the exact 48-run `comparison.csv` & `summary.json` | Cryptographic bundle verification (`ember experiment verify`) |
-| **Modified `llama.cpp`** (`cb_eval` C++ hook) | Systems / C++ students who want mainstream inference tooling | High (C++, CMake, `ggml` graph callbacks) | **Yes** — runs the exact same GGUF files & quantized kernels (`q8_0`, `q6_k`, `q4_k_m`) | **Cross-engine validation** (proves findings are not Ember-specific) |
-| **PyTorch** (`transformers` + `register_forward_hook`) | Python-only students who want standard interp tooling | Medium (~40 lines of Python on Colab T4 GPU) | **Partial / Extension** — `bitsandbytes` is a *different* quantizer; HF `gguf_file=` dequantizes to FP16/FP32 on load | **Cross-quantizer generalization** (`LLM.int8()`, 4-bit NF4) & weight-rounding vs. kernel ablation |
+| **Ember** (default) | Fastest exact baseline match & Arabic multi-token patching | Low (1 Cargo command, no C++ or hook plumbing) | **Yes** (reproduces the exact 48-run `comparison.csv` & `summary.json`) | Cryptographic bundle verification (`ember experiment verify`) |
+| **Modified `llama.cpp`** (`cb_eval` C++ hook) | Systems / C++ students who want mainstream inference tooling | High (C++, CMake, `ggml` graph callbacks) | **Yes** (runs the exact same GGUF files & quantized kernels: `q8_0`, `q6_k`, `q4_k_m`) | **Cross-engine validation** (proves findings are not Ember-specific) |
+| **PyTorch** (`transformers` + `register_forward_hook`) | Python-only students who want standard interp tooling | Medium (~40 lines of Python on Colab T4 GPU) | **Partial / Extension** (`bitsandbytes` is a *different* quantizer; HF `gguf_file=` dequantizes to FP16/FP32 on load) | **Cross-quantizer generalization** (`LLM.int8()`, 4-bit NF4) & weight-rounding vs. kernel ablation |
 
 > **Important scientific distinction:**
-> - **Ember** and **modified `llama.cpp`** run the **same GGUF files** with native quantized matrix-multiplication kernels — so both can directly replicate the 48-run baseline.
+> - **Ember** and **modified `llama.cpp`** run the **same GGUF files** with native quantized matrix-multiplication kernels, so both can directly replicate the 48-run baseline.
 > - **PyTorch + `bitsandbytes`** uses a different quantization format (8-bit `LLM.int8()` / 4-bit `NF4`), so its numbers are a **scientific extension**, not a direct replication of GGUF numbers.
-> - **PyTorch + `AutoModelForCausalLM.from_pretrained(..., gguf_file=...)`** loads the exact `llama.cpp` quantized weights, but dequantizes them to FP16/FP32 at load time — cleanly isolating **weight-rounding error** from quantized matmul kernels.
+> - **PyTorch + `AutoModelForCausalLM.from_pretrained(..., gguf_file=...)`** loads the exact `llama.cpp` quantized weights, but dequantizes them to FP16/FP32 at load time, cleanly isolating **weight-rounding error** from quantized matmul kernels.
 
 ---
 
-## Option A — Ember (Default Baseline Runner)
+## Option A: Ember (Default Baseline Runner)
 
 Use Ember if you want to skip engine plumbing and go straight to reproducing the 48-run baseline or testing the 9 equal-length Arabic country pairs.
 
@@ -36,7 +36,7 @@ Then follow [Notebook 02 (`02_project2_quantization_patching.ipynb`)](../noteboo
 
 ---
 
-## Option B — Getting Started with Modified `llama.cpp` (`cb_eval`)
+## Option B: Getting Started with Modified `llama.cpp` (`cb_eval`)
 
 If you want to work directly in **`llama.cpp`** (C++) instead of Ember, you do **not** need to fork the model math. `llama.cpp` already provides an official graph evaluation hook: **`llama_context_params.cb_eval`** (`ggml_backend_sched_eval_callback`), which fires before/after every tensor in the computation graph.
 
@@ -124,11 +124,11 @@ static bool patch_cb(struct ggml_tensor * t, bool ask, void * user_data) {
 5. Compute `recovered_fraction = (m_patched - m_corr) / (m_clean - m_corr)`.
 6. **Sanity check:** Run `france-italy` on `Llama-3.2-1B-Instruct` F16 + Q4_K_M and verify your `clean_metric` (`~8.19`), `corrupted_metric` (`~-8.31`), handoff layer (`10`), and Spearman vs. F16 (`~0.806` all sites, `~0.987` ≥5% sites) match `ember/research/quant-attribution/results/comparison.csv`!
 
-> **Subtle pitfall to check:** Make sure your `llama_batch` processes the **entire prompt in one `llama_decode` call** (prefill) with `logits[n_tokens - 1] = true`, and double-check whether `bos` token handling matches Ember (`add_special = true` for Llama-3.2, `false` for Qwen2.5 — check `ember experiment tokenize` output for exact token IDs!).
+> **Subtle pitfall to check:** Make sure your `llama_batch` processes the **entire prompt in one `llama_decode` call** (prefill) with `logits[n_tokens - 1] = true`, and double-check whether `bos` token handling matches Ember (`add_special = true` for Llama-3.2, `false` for Qwen2.5; check `ember experiment tokenize` output for exact token IDs!).
 
 ---
 
-## Option C — PyTorch (`transformers` + `register_forward_hook`)
+## Option C: PyTorch (`transformers` + `register_forward_hook`)
 
 If you prefer pure Python on Google Colab T4 GPU:
 - See **Part 3D** of [`notebooks/02_project2_quantization_patching.ipynb`](../notebooks/02_project2_quantization_patching.ipynb) for a self-contained ~35-line `pytorch_patch_layer(...)` blueprint.
