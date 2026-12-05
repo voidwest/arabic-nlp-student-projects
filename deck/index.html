@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="project/deck.css">
+<link rel="stylesheet" href="project/deck.css?v=2">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   html, body {
@@ -241,7 +241,7 @@
   <div id="hud">
     <div class="group">
       <button id="btn-prev" title="Previous (Left Arrow)">← Prev</button>
-      <span id="slide-meta">1 / 19</span>
+      <span id="slide-meta">1 / 21</span>
       <button id="btn-next" title="Next (Right Arrow / Space)">Next →</button>
       <span id="section-badge"></span>
     </div>
@@ -255,7 +255,7 @@
 
 <div id="overview">
   <div id="overview-head">
-    <h2>All 19 Slides — Click any slide to jump</h2>
+    <h2 id="overview-title">All Slides — Click any slide to jump</h2>
     <span style="color:#94a3b8;font-size:13px">Press G or Esc to close</span>
   </div>
   <div id="overview-grid"></div>
@@ -274,12 +274,13 @@
   const btnNotes = document.getElementById("btn-notes");
   const btnGrid = document.getElementById("btn-grid");
 
-  const deck = await fetch("project/deck.json").then((r) => r.json());
+  const deck = await fetch("project/deck.json", { cache: "no-store" }).then((r) => r.json());
   document.title = deck.title || document.title;
 
   const order = deck.order;
+  document.getElementById("overview-title").textContent = `All ${order.length} Slides — Click any slide to jump`;
   const htmlList = await Promise.all(
-    order.map((id) => fetch(`project/slides/${id}.html`).then((r) => r.text()))
+    order.map((id) => fetch(`project/slides/${id}.html`, { cache: "no-store" }).then((r) => r.text()))
   );
 
   // Map slide index -> section description
