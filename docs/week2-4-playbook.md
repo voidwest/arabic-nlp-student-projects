@@ -113,7 +113,7 @@ Before calling your track "done" in Week 4, verify every box below:
 ## 6. Key References & Getting Unblocked Fast
 
 - **Baseline repos:** Project 1 (https://github.com/voidwest/arabic-morphology-probing-lre) and Project 2 (https://github.com/voidwest/ember · write-up: https://voidwest.dev/research-notes/patching-survives-quantization.html).
-- **Reference material:** See `Reference Material/arabic-nlp-reference.md` for plain-English definitions of Arabic morphology, probing, patching, quantization, and direct links to all 30+ papers, datasets, and Hugging Face model cards.
+- **Reference material:** See `docs/arabic-nlp-reference.md` for plain-English definitions of Arabic morphology, probing, patching, quantization, and direct links to all 30+ papers, datasets, and Hugging Face model cards.
 - **30-minute rule:** If you hit a setup bug, tokenizer mismatch, or confusing result and are stuck for 30 minutes, stop grinding and email `mthobaiti@outlook.com` with:
   1. What you tried (1 sentence),
   2. Screenshot or exact traceback, and

@@ -2,8 +2,8 @@
 
 > **Baseline repository:** https://github.com/voidwest/arabic-morphology-probing-lre
 > **Upstream dataset & analyzer:** UD Arabic-PADT (https://github.com/UniversalDependencies/UD_Arabic-PADT) · CAMeL Tools (https://github.com/CAMeL-Lab/camel_tools)
-> **Draft manuscript:** `Paper1-Arabic-Morphology-Probing-Draft.pdf` (24 pages, complete BF16 matrix across 11 decoder-only models)
-> **Workbench notebook:** `Weeks 2-4 Kit/03_project1_week2_4_workbench.ipynb` · **Reference & citations:** `Reference Material/arabic-nlp-reference.md`
+> **Draft manuscript:** Draft 1 PDF (24 pages, complete BF16 matrix across 11 decoder-only models). It is not in this public repo; Mohammed shares it directly.
+> **Workbench notebook:** `notebooks/03_project1_week2_4_workbench.ipynb` · **Reference & citations:** `docs/arabic-nlp-reference.md`
 
 ---
 
