@@ -76,6 +76,7 @@ All CSVs below live under `evidence/bf16-analysis-20260826-v2/snapshot/analysis/
 3. **Pattern-Heldout & Surface-Heldout Splits (Limitation #5):** Run nested 5-fold `GroupKFold` grouped by `abstract_pattern` (*wazn*) and by `surface_dediac` to disentangle exact surface memorization from Arabic template generalization.
 4. **Grouped Bootstrap 95% CIs (Limitation #6):** Resample lemma/root clusters (1,000+ replicates) over outer test predictions to attach proper 95% confidence intervals to the model-level deltas in Table 2.
 5. **Alternative Target-Span Pooling (Section 5.3):** Compare `first_subtoken` and `max_span` against `target_final_subtoken` and `target_mean_span` from the already-saved `[sum T_i, H]` target-span tensors.
+6. **`NTWS` Rootless-Group Ablation:** In Draft 1, `254` rows (`5.4%`) have CAMeL's `NTWS` placeholder (words with no Arabic root, such as foreign names), and `GroupKFold(groups=root)` places all `254` rows into one shared group. Re-run `root-heldout` either excluding `NTWS` or assigning each `NTWS` lemma its own group to confirm the root gap holds cleanly, and note this in Section 9 (Limitations).
 
 ---
 

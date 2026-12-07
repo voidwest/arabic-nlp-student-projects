@@ -9,11 +9,11 @@ Project 2 asks a scientific question about **quantized weights vs. full-precisio
 | Engine | Best for | Setup effort | Direct GGUF baseline replication? | Extra scientific value |
 |---|---|---|---|---|
 | **Ember** (default) | Fastest exact baseline match & Arabic multi-token patching | Low (1 Cargo command, no C++ or hook plumbing) | **Yes** (reproduces the exact 48-run `comparison.csv` & `summary.json`) | Cryptographic bundle verification (`ember experiment verify`) |
-| **Modified `llama.cpp`** (`cb_eval` C++ hook) | Systems / C++ students who want mainstream inference tooling | High (C++, CMake, `ggml` graph callbacks) | **Yes** (runs the exact same GGUF files & quantized kernels: `q8_0`, `q6_k`, `q4_k_m`) | **Cross-engine validation** (proves findings are not Ember-specific) |
+| **Modified `llama.cpp`** (`cb_eval` C++ hook) | Systems / C++ students who want mainstream inference tooling | High (C++, CMake, `ggml` graph callbacks) | **Yes** (reads the exact same GGUF files with `llama.cpp`'s own quantized kernels: `q8_0`, `q6_k`, `q4_k_m`; compare rankings & recovered fractions, not bit-exact floats) | **Cross-engine validation** (proves findings are not Ember-specific) |
 | **PyTorch** (`transformers` + `register_forward_hook`) | Python-only students who want standard interp tooling | Medium (~40 lines of Python on Colab T4 GPU) | **Partial / Extension** (`bitsandbytes` is a *different* quantizer; HF `gguf_file=` dequantizes to FP16/FP32 on load) | **Cross-quantizer generalization** (`LLM.int8()`, 4-bit NF4) & weight-rounding vs. kernel ablation |
 
 > **Important scientific distinction:**
-> - **Ember** and **modified `llama.cpp`** run the **same GGUF files** with native quantized matrix-multiplication kernels, so both can directly replicate the 48-run baseline.
+> - **Ember** and **modified `llama.cpp`** read the **same GGUF files** using their own native quantized matrix-multiplication kernels, so you can cross-check the 48-run baseline by comparing site rankings and recovered fractions across engines (expect small float differences rather than bit-exact equality).
 > - **PyTorch + `bitsandbytes`** uses a different quantization format (8-bit `LLM.int8()` / 4-bit `NF4`), so its numbers are a **scientific extension**, not a direct replication of GGUF numbers.
 > - **PyTorch + `AutoModelForCausalLM.from_pretrained(..., gguf_file=...)`** loads the exact `llama.cpp` quantized weights, but dequantizes them to FP16/FP32 at load time, cleanly isolating **weight-rounding error** from quantized matmul kernels.
 
